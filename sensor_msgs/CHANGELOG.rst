@@ -2,13 +2,60 @@
 Changelog for package sensor_msgs
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-5.9.4 (2026-10-22)
-------------------
-* Fix PointCloud2Iterator on an empty cloud (`#348 <https://github.com/ros2/common_interfaces/issues/348>`_) (`#350 <https://github.com/ros2/common_interfaces/issues/350>`_)
-* Contributors: mergify[bot]
+5.11.0 (2026-12-11)
+-------------------
+* Remove deprecated sensor_msgs/point_cloud_conversion.hpp (`#357 <https://github.com/ros2/common_interfaces/issues/357>`_)
+  The functions in this header convert to and from the
+  `sensor_msgs/PointCloud` message and have been deprecated since
+  https://github.com/ros2/common_interfaces/pull/107 (Foxy), which said
+  that the whole header would be removed. Use `sensor_msgs/PointCloud2`
+  instead.
+* Remove ROS 1 leftovers (`#356 <https://github.com/ros2/common_interfaces/issues/356>`_)
+* Add support for Lithium Titanium oxide battery type (`#321 <https://github.com/ros2/common_interfaces/issues/321>`_)
+  * Add support for Lithium Titanium oxide battery type
+  https://www.wikiwand.com/en/Lithium-titanate_battery
+  * Update sensor_msgs/msg/BatteryState.msg
+  Co-authored-by: Tomoya Fujita <Tomoya.Fujita@sony.com>
+  ---------
+  Co-authored-by: Tomoya Fujita <Tomoya.Fujita@sony.com>
+* Remove ADD_LINTER_TESTS from generated-code lint on interface packages (`#351 <https://github.com/ros2/common_interfaces/issues/351>`_)
+  rosidl_generate_interfaces(... ADD_LINTER_TESTS) makes the generator
+  lint its own generated C/C++/Python message bindings (cpplint,
+  cppcheck, uncrustify, mypy) as part of every colcon test run of this
+  package. That check belongs to the generator test suite
+  (ros2/rosidl rosidl_generator_tests), which exists to catch style
+  regressions in the generator itself - it is not actionable from an
+  interface package, since any failure here is a rosidl bug, not
+  something this package can fix.
+  On CI dashboards this shows up as a large, mostly-fixed chunk of test
+  wall-clock time spent relinting generated code on every build,
+  disproportionately so on Windows where each lint invocation is a
+  separate subprocess spawn. See
+  https://github.com/mjcarroll/ros-project-management/issues/19 for the
+  measurements.
+* Contributors: Alejandro Hernández Cordero, Christophe Bedard, Michael Carroll, Victor Lamoine
 
-5.9.3 (2026-07-14)
-------------------
+5.10.3 (2026-10-22)
+-------------------
+* Fix fillImage on an empty image (`#349 <https://github.com/ros2/common_interfaces/issues/349>`_)
+* Fix PointCloud2Iterator on an empty cloud (`#348 <https://github.com/ros2/common_interfaces/issues/348>`_)
+* Include what you use (`#342 <https://github.com/ros2/common_interfaces/issues/342>`_)
+* Delete old-style ament_export_include_directories() call in sensor_msgs (`#345 <https://github.com/ros2/common_interfaces/issues/345>`_)
+* Contributors: Alejandro Hernández Cordero, Francois Gonothi Toure, Vahap Oguz TOKMAK
+
+5.10.2 (2026-09-04)
+-------------------
+* [sensor_msgs] Fix row_step when resizing organized PointCloud2 (`#340 <https://github.com/ros2/common_interfaces/issues/340>`_)
+* Contributors: Manchun Xie
+
+5.10.1 (2026-07-14)
+-------------------
+* use C++ 20 in default. (`#339 <https://github.com/ros2/common_interfaces/issues/339>`_)
+* fix whitespace in CameraInfo (`#332 <https://github.com/ros2/common_interfaces/issues/332>`_)
+* Contributors: Christian Rauch, Tomoya Fujita
+
+5.10.0 (2026-05-06)
+-------------------
 
 5.9.1 (2025-10-17)
 ------------------

@@ -2,11 +2,38 @@
 Changelog for package shape_msgs
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-5.9.4 (2026-10-22)
-------------------
+5.11.0 (2026-12-11)
+-------------------
+* Remove ADD_LINTER_TESTS from generated-code lint on interface packages (`#351 <https://github.com/ros2/common_interfaces/issues/351>`_)
+  rosidl_generate_interfaces(... ADD_LINTER_TESTS) makes the generator
+  lint its own generated C/C++/Python message bindings (cpplint,
+  cppcheck, uncrustify, mypy) as part of every colcon test run of this
+  package. That check belongs to the generator test suite
+  (ros2/rosidl rosidl_generator_tests), which exists to catch style
+  regressions in the generator itself - it is not actionable from an
+  interface package, since any failure here is a rosidl bug, not
+  something this package can fix.
+  On CI dashboards this shows up as a large, mostly-fixed chunk of test
+  wall-clock time spent relinting generated code on every build,
+  disproportionately so on Windows where each lint invocation is a
+  separate subprocess spawn. See
+  https://github.com/mjcarroll/ros-project-management/issues/19 for the
+  measurements.
+* Contributors: Michael Carroll
 
-5.9.3 (2026-07-14)
-------------------
+5.10.3 (2026-10-22)
+-------------------
+
+5.10.2 (2026-09-04)
+-------------------
+
+5.10.1 (2026-07-14)
+-------------------
+* use C++ 20 in default. (`#339 <https://github.com/ros2/common_interfaces/issues/339>`_)
+* Contributors: Tomoya Fujita
+
+5.10.0 (2026-05-06)
+-------------------
 
 5.9.1 (2025-10-17)
 ------------------
