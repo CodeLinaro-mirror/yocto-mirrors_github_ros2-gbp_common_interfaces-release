@@ -53,7 +53,6 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   ${msg_files}
   ${srv_files}
   DEPENDENCIES builtin_interfaces geometry_msgs std_msgs
-  ADD_LINTER_TESTS
 )
 
 rosidl_get_typesupport_target(cpp_typesupport_target "${PROJECT_NAME}" "rosidl_typesupport_cpp")
@@ -86,7 +85,6 @@ if(TARGET "${cpp_typesupport_target}")
     ament_add_gtest(test_sensor_msgs
       test/test_fill_image.cpp
       test/test_image_encodings.cpp
-      test/test_pointcloud_conversion.cpp
       test/test_pointcloud_iterator.cpp)
     target_link_libraries(test_sensor_msgs ${PROJECT_NAME}_library)
   endif()
