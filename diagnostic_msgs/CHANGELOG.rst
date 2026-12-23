@@ -2,6 +2,9 @@
 Changelog for package diagnostic_msgs
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+5.12.0 (2026-12-23)
+-------------------
+
 5.11.0 (2026-12-11)
 -------------------
 * Remove ROS 1 leftovers (`#356 <https://github.com/ros2/common_interfaces/issues/356>`_)
