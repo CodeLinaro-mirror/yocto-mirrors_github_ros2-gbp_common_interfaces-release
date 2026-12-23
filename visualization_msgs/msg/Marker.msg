@@ -1,6 +1,6 @@
 # See:
-#  - https://docs.ros.org/en/rolling/Developer-Tools/Visualization/RViz/Marker-Display-types/Marker-Display-types.html
-#  - https://docs.ros.org/en/rolling/Developer-Tools/Visualization/RViz/Marker-Sending-Basic-Shapes/Marker-Sending-Basic-Shapes.html
+#  - http://www.ros.org/wiki/rviz/DisplayTypes/Marker
+#  - http://www.ros.org/wiki/rviz/Tutorials/Markers%3A%20Basic%20Shapes
 #
 # for more information on using this message with rviz.
 
@@ -30,13 +30,13 @@ std_msgs/Header header
 string ns
 # Object ID used in conjunction with the namespace for manipulating and deleting the object later.
 int32 id
-# Type of object, one of the shape constants above.
+# Type of object.
 int32 type
 # Action to take; one of:
-#  - ADD or MODIFY (0) adds or modifies an object
-#  - 1 (deprecated, no named constant)
-#  - DELETE (2) deletes an object (with the given ns and id)
-#  - DELETEALL (3) deletes all objects (or those with the given ns if any)
+#  - 0 add/modify an object
+#  - 1 (deprecated)
+#  - 2 deletes an object (with the given ns and id)
+#  - 3 deletes all objects (or those with the given ns if any)
 int32 action
 # Pose of the object with respect the frame_id specified in the header.
 geometry_msgs/Pose pose

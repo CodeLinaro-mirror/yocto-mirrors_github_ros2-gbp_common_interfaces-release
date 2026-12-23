@@ -2,23 +2,14 @@
 Changelog for package sensor_msgs
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-5.11.0 (2026-12-11)
--------------------
-* Remove deprecated sensor_msgs/point_cloud_conversion.hpp (`#357 <https://github.com/ros2/common_interfaces/issues/357>`_)
-  The functions in this header convert to and from the
-  `sensor_msgs/PointCloud` message and have been deprecated since
-  https://github.com/ros2/common_interfaces/pull/107 (Foxy), which said
-  that the whole header would be removed. Use `sensor_msgs/PointCloud2`
-  instead.
-* Remove ROS 1 leftovers (`#356 <https://github.com/ros2/common_interfaces/issues/356>`_)
-* Add support for Lithium Titanium oxide battery type (`#321 <https://github.com/ros2/common_interfaces/issues/321>`_)
-  * Add support for Lithium Titanium oxide battery type
-  https://www.wikiwand.com/en/Lithium-titanate_battery
-  * Update sensor_msgs/msg/BatteryState.msg
-  Co-authored-by: Tomoya Fujita <Tomoya.Fujita@sony.com>
-  ---------
-  Co-authored-by: Tomoya Fujita <Tomoya.Fujita@sony.com>
-* Remove ADD_LINTER_TESTS from generated-code lint on interface packages (`#351 <https://github.com/ros2/common_interfaces/issues/351>`_)
+5.9.5 (2026-12-23)
+------------------
+* Extend sizeOfPointField to support additional data types (backport `#367 <https://github.com/ros2/common_interfaces/issues/367>`_) (`#370 <https://github.com/ros2/common_interfaces/issues/370>`_)
+  (cherry picked from commit a05dd23dc59d9c455a37e6854ed11335381030f9)
+  Co-authored-by: Martin Pecka <peci1@seznam.cz>
+  Co-authored-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Remove ADD_LINTER_TESTS from generated-code lint on interface packages (`#351 <https://github.com/ros2/common_interfaces/issues/351>`_) (`#363 <https://github.com/ros2/common_interfaces/issues/363>`_)
   rosidl_generate_interfaces(... ADD_LINTER_TESTS) makes the generator
   lint its own generated C/C++/Python message bindings (cpplint,
   cppcheck, uncrustify, mypy) as part of every colcon test run of this
@@ -33,29 +24,16 @@ Changelog for package sensor_msgs
   separate subprocess spawn. See
   https://github.com/mjcarroll/ros-project-management/issues/19 for the
   measurements.
-* Contributors: Alejandro Hernández Cordero, Christophe Bedard, Michael Carroll, Victor Lamoine
+  (cherry picked from commit 803f3d532cbfbabd4fdf1b35a8bcd9aa6b27585f)
+* Contributors: Michael Carroll, mergify[bot]
 
-5.10.3 (2026-10-22)
--------------------
-* Fix fillImage on an empty image (`#349 <https://github.com/ros2/common_interfaces/issues/349>`_)
-* Fix PointCloud2Iterator on an empty cloud (`#348 <https://github.com/ros2/common_interfaces/issues/348>`_)
-* Include what you use (`#342 <https://github.com/ros2/common_interfaces/issues/342>`_)
-* Delete old-style ament_export_include_directories() call in sensor_msgs (`#345 <https://github.com/ros2/common_interfaces/issues/345>`_)
-* Contributors: Alejandro Hernández Cordero, Francois Gonothi Toure, Vahap Oguz TOKMAK
+5.9.4 (2026-10-22)
+------------------
+* Fix PointCloud2Iterator on an empty cloud (`#348 <https://github.com/ros2/common_interfaces/issues/348>`_) (`#350 <https://github.com/ros2/common_interfaces/issues/350>`_)
+* Contributors: mergify[bot]
 
-5.10.2 (2026-09-04)
--------------------
-* [sensor_msgs] Fix row_step when resizing organized PointCloud2 (`#340 <https://github.com/ros2/common_interfaces/issues/340>`_)
-* Contributors: Manchun Xie
-
-5.10.1 (2026-07-14)
--------------------
-* use C++ 20 in default. (`#339 <https://github.com/ros2/common_interfaces/issues/339>`_)
-* fix whitespace in CameraInfo (`#332 <https://github.com/ros2/common_interfaces/issues/332>`_)
-* Contributors: Christian Rauch, Tomoya Fujita
-
-5.10.0 (2026-05-06)
--------------------
+5.9.3 (2026-07-14)
+------------------
 
 5.9.1 (2025-10-17)
 ------------------

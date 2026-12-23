@@ -36,10 +36,7 @@
 
 #include <sensor_msgs/msg/point_cloud2.hpp>
 #include <cstdarg>
-#include <cstddef>
-#include <cstdint>
 #include <sstream>
-#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -55,7 +52,8 @@ namespace
  */
 inline int sizeOfPointField(int datatype)
 {
-  if ((datatype == sensor_msgs::msg::PointField::INT8) ||
+  if ((datatype == sensor_msgs::msg::PointField::BOOL) ||  // NOLINT
+    (datatype == sensor_msgs::msg::PointField::INT8) ||
     (datatype == sensor_msgs::msg::PointField::UINT8))
   {
     return 1;
@@ -68,7 +66,10 @@ inline int sizeOfPointField(int datatype)
     (datatype == sensor_msgs::msg::PointField::FLOAT32))
   {
     return 4;
-  } else if (datatype == sensor_msgs::msg::PointField::FLOAT64) {
+  } else if ((datatype == sensor_msgs::msg::PointField::INT64) ||  // NOLINT
+    (datatype == sensor_msgs::msg::PointField::UINT64) ||
+    (datatype == sensor_msgs::msg::PointField::FLOAT64))
+  {
     return 8;
   } else {
     std::stringstream err;
@@ -156,7 +157,6 @@ inline void PointCloud2Modifier::resize(uint32_t width, uint32_t height)
 
   cloud_msg_.width = width;
   cloud_msg_.height = height;
-  cloud_msg_.row_step = cloud_msg_.width * cloud_msg_.point_step;
 }
 
 inline void PointCloud2Modifier::clear()
