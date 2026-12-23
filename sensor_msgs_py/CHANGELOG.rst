@@ -2,14 +2,45 @@
 Changelog for package sensor_msgs_py
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-5.9.5 (2026-12-23)
-------------------
+5.12.0 (2026-12-23)
+-------------------
+* Support INT64, UINT64 and BOOL in sensor_msgs_py point clouds (`#366 <https://github.com/ros2/common_interfaces/issues/366>`_)
+  Generated-by: OpenAI Codex (GPT-6)
+* Read field_names and fields only once in point_cloud2 (`#364 <https://github.com/ros2/common_interfaces/issues/364>`_)
+  read_points, read_points_list and read_points_numpy read field_names
+  twice (a name or datatype check, or the namedtuple, then the selection),
+  so a generator or map gave zero points without an error. create_cloud
+  read fields twice (the dtype, then the message), so a generator gave a
+  cloud with no fields for list or structured points, or a TypeError for an
+  unstructured array. Turn both into lists first, and type field_names as
+  the Iterable the docstrings describe.
+  read_points_list now reads the points before it builds the namedtuple,
+  so a name the cloud does not have is still reported by read_points.
+* Contributors: Armaandeep Singh, Rahul Seervi
 
-5.9.4 (2026-10-22)
-------------------
+5.11.0 (2026-12-11)
+-------------------
+* Keep read_points from byte-swapping the cloud's data in place (`#354 <https://github.com/ros2/common_interfaces/issues/354>`_)
+  When a cloud's byte order differed from the machine's, read_points()
+  swapped the array with byteswap(inplace=True). The array shares its
+  memory with cloud.data, so each call flipped the message's bytes: the
+  first read returned the right points, the next one returned garbage,
+  and reading a subset of fields corrupted only those fields.
+  Swap a copy instead, and add a test that reads a foreign byte order
+  cloud several times and checks the message data is unchanged.
+* Contributors: Rahul Seervi
 
-5.9.3 (2026-07-14)
-------------------
+5.10.3 (2026-10-22)
+-------------------
+
+5.10.2 (2026-09-04)
+-------------------
+
+5.10.1 (2026-07-14)
+-------------------
+
+5.10.0 (2026-05-06)
+-------------------
 
 5.9.1 (2025-10-17)
 ------------------
